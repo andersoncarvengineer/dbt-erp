@@ -1,0 +1,8 @@
+packages:
+  - name: dbt_utils
+    package: dbt-labs/dbt_utils
+    version: 1.4.2
+  - name: tsql_utils
+    package: dbt-msft/tsql_utils
+    version: 1.2.0
+sha1_hash: 20460bc872576d02c1cbc2918920c479d3c857da

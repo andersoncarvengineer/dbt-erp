@@ -1,0 +1,8 @@
+snapshots:
+  - name: snp_production__products
+    description: Histórico do cadastro de produtos (SCD Tipo 2). Uma linha por versão de cada produto.
+    relation: source('production', 'Product')
+    config:
+      unique_key: ProductID
+      strategy: timestamp
+      updated_at: ModifiedDate

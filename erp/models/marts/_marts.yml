@@ -14,3 +14,22 @@ models:
       - name: modified_at
         description: Base da janela do incremental. Não pode ser nula nem futura.
         data_tests: [not_null]
+
+  - name: dim_products_history
+    description: >
+      Histórico do cadastro de produtos (SCD Tipo 2), uma linha por versão.
+      SUPOSIÇÃO: a primeira versão capturada pelo snapshot vale desde 1900-01-01,
+      pois o histórico anterior à primeira foto não existe.
+      Versão atual: is_current = 1 (valid_to = 9999-12-31).
+    data_tests:
+      - dbt_utils.mutually_exclusive_ranges:
+          arguments:
+            lower_bound_column: valid_from
+            upper_bound_column: valid_to
+            partition_by: product_id
+            gaps: not_allowed
+    columns:
+      - name: product_version_id
+        data_tests: [unique, not_null]
+      - name: product_id
+        data_tests: [not_null]

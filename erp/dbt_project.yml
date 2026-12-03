@@ -38,3 +38,8 @@ models:
     
 flags:
   dbt_sqlserver_enable_safe_type_expansion: true
+
+
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ['erp', 'tsql_utils', 'dbt_utils']
